@@ -1,10 +1,11 @@
 # ✨ Antigravity Neon Launcher & Nebula Logo
 
-专为 **Google Antigravity** 打造的 **60fps 四幕电影感霓虹手写启动器** + **Gemini 星云蓝紫动态流光 Logo 无损注入器**。
+专为 **Google Antigravity** 打造的跨平台（**Windows** & **macOS**）**60fps/120fps 四幕电影感霓虹手写启动器** + **Gemini 星云蓝紫动态流光 Logo 无损注入器**。
 
-* **开箱即用**：所有名字、问候文案、代理端口、路径、流光配色均已抽取到 [`config.ini`](./config.ini)，**修改文本保存即生效，无需安装 Visual Studio 或重新编译代码**。
+* **全平台原生**：Windows 采用轻量级 WPF (`.NET 4.x`)，macOS 采用纯原生 Swift (`AppKit + CoreAnimation`)，支持 Apple Silicon & Intel 与高刷屏。
+* **开箱即用**：所有名字、问候文案、代理端口、路径、流光配色均已抽取到 [`config.ini`](./config.ini)，**修改文本保存即生效，无需安装 Visual Studio / Xcode 或重新编译代码**。
 * **零文件篡改**：客户端内的彩色呼吸流光 Logo 采用纯内存原地 SVG `<defs>` 着色，**不修改 Antigravity 任何安装文件**，100% 兼容官方自动更新与第三方汉化包（不触发哈希校验报错），兼容 React 路由切换与设置页。
-* **零后台常驻**：Node 注入器在客户端加载完成后数秒内自动退出，零后台内存占用。
+* **零后台常驻**：流光 Logo 注入器在客户端加载完成后数秒内自动退出，零后台内存占用。
 
 ---
 
@@ -20,7 +21,9 @@
 
 ---
 
-## 🚀 快速开始（三步上手）
+## 🚀 快速开始
+
+### 🪟 Windows 版（三步上手）
 
 ### 第一步：下载并放置目录
 将本项目文件夹下载/解压到任意固定位置（例如 `D:\Tools\antigravity-neon-launcher`）。
@@ -48,7 +51,7 @@ antigravity_exe =
 
 ---
 
-## 🍎 macOS 原生版本
+### 🍎 macOS 原生版
 
 本项目现已提供纯原生 **Swift (AppKit + CoreAnimation)** 打造的 macOS 版本，**无需 Node.js 与完整 Xcode**，一键安装、一键彻底卸载、零系统污染：
 
@@ -58,7 +61,7 @@ bash install.sh      # 自动编译并安装到 /Applications/Antigravity Neon.a
 bash uninstall.sh    # 一键干净卸载（支持 --purge 同时清理用户配置）
 ```
 
-详细说明、快捷键、双击 `.command` 入口与 FAQ 请参阅 [**`macos/README.md`**](./macos/README.md)。
+> 也可以直接在 Finder 中双击 `macos/Install.command` 完成安装，详细说明与 FAQ 请参阅 [**`macos/README.md`**](./macos/README.md)。
 
 ---
 
@@ -155,3 +158,9 @@ antigravity-neon-launcher/
 
 3. **字体商用与开源协议？**
    * 项目代码采用 [MIT License](./LICENSE) 开源；内置字体 `Ma Shan Zheng` 与 `LXGW WenKai` 均遵循 [SIL Open Font License 1.1](https://openfontlicense.org/) 开源字体协议。
+
+---
+
+## 🙏 致谢
+
+* 感谢 [@147phoenix](https://github.com/147phoenix) 贡献了完整的原生 Swift macOS 移植版本（PR #1）。
