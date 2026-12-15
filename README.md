@@ -48,6 +48,20 @@ antigravity_exe =
 
 ---
 
+## 🍎 macOS 原生版本
+
+本项目现已提供纯原生 **Swift (AppKit + CoreAnimation)** 打造的 macOS 版本，**无需 Node.js 与完整 Xcode**，一键安装、一键彻底卸载、零系统污染：
+
+```bash
+cd macos
+bash install.sh      # 自动编译并安装到 /Applications/Antigravity Neon.app
+bash uninstall.sh    # 一键干净卸载（支持 --purge 同时清理用户配置）
+```
+
+详细说明、快捷键、双击 `.command` 入口与 FAQ 请参阅 [**`macos/README.md`**](./macos/README.md)。
+
+---
+
 ## ⚙️ `config.ini` 完整配置项说明
 
 所有配置修改后**立即生效**，无需重新编译：
@@ -84,8 +98,9 @@ antigravity_exe =
 ## 🛠️ 环境要求与二次开发重新编译
 
 ### 运行环境
-* **操作系统**：Windows 10 / Windows 11（内置 .NET Framework 4.x WPF，无需额外安装运行时即可运行 `AntigravityNeonLauncher.exe`）。
-* **Node.js（可选，推荐）**：**Node.js 18 或更高版本**（利用内置原生 `WebSocket` 实现客户端内动态流光 Logo 挂载）。如果电脑未安装 Node.js，开场动画与客户端启动依然完全正常工作，只是客户端内部保持原版单色 Logo。
+* **Windows**：Windows 10 / Windows 11（内置 .NET Framework 4.x WPF，无需额外安装运行时即可运行 `AntigravityNeonLauncher.exe`）。
+  * **Node.js（Windows 可选，推荐）**：**Node.js 18 或更高版本**（利用内置原生 `WebSocket` 实现客户端内动态流光 Logo 挂载）。如果电脑未安装 Node.js，开场动画与客户端启动依然完全正常工作，只是客户端内部保持原版单色 Logo。
+* **macOS**：macOS 12+（Apple Silicon & Intel），仅需系统命令行工具 `swiftc`（`xcode-select --install`），**无需 Node.js**，原生支持四幕高刷动画与流光 Logo 注入。详见 [`macos/README.md`](./macos/README.md)。
 
 ### 如何修改 C# 源码并重新编译？
 本项目完全使用 **Windows 系统自带的 .NET Framework 编译器 (`csc.exe`)**，**不需要**安装庞大的 Visual Studio 或 .NET SDK！
@@ -116,6 +131,11 @@ antigravity-neon-launcher/
 │   └── LXGWWenKai-Light.ttf      # 霞鹜文楷 Light (SIL OFL 1.1)
 ├── demo/
 │   └── preview.html              # 纯前端复刻版动效演示页（浏览器双击打开即可预览）
+├── macos/                        # macOS 原生 Swift 版本（一键编译/安装/卸载，零 Node 依赖）
+│   ├── README.md                 # macOS 详细使用与卸载文档
+│   ├── build.sh / install.sh / uninstall.sh
+│   ├── *.command                 # Finder 双击安装/卸载/预览/极速启动入口
+│   └── src/                      # Swift 原生源码（AppKit + CoreAnimation + 原生 CDP 注入）
 └── src/
     ├── AntigravityNeonWrite.cs   # WPF 四幕霓虹手写启动器完整 C# 源码
     └── IconGen.cs                # 高清多尺寸 .ico 图标生成器源码

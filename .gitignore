@@ -9,6 +9,12 @@ IconGen.exe
 backup-desktop/
 *.orig.lnk
 
+# macOS local build artifacts
+macos/Antigravity Neon.app/
+macos/AppIcon.icns
+macos/*.iconset/
+macos/build/
+
 # OS generated files
 Thumbs.db
 .DS_Store
